@@ -1,0 +1,12 @@
+const fs=require("node:fs"),path=require("node:path");
+const P=path.join(__dirname,"data","db.json");
+const readDB=()=>JSON.parse(fs.readFileSync(P,"utf8"));
+const writeDB=d=>fs.writeFileSync(P,JSON.stringify(d,null,2));
+const validEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||""));
+const validPassword=p=>typeof p==="string"&&p.length>=8;
+const validateMarks=(m,x)=>Number.isFinite(+m)&&Number.isFinite(+x)&&+x>0&&+m>=0&&+m<=+x;
+const canSubmit=(now,due)=>Number.isFinite(new Date(due).getTime())&&new Date(now).getTime()<=new Date(due).getTime();
+const calculatePercentage=(m,x)=>{if(!validateMarks(m,x))throw Error("Marks must be between zero and maximum marks.");return +(+m/+x*100).toFixed(2)};
+const calculateSGPA=a=>{if(!Array.isArray(a)||!a.length)throw Error("At least one subject is required.");let c=0,s=0;for(const x of a){if(!Number.isFinite(+x.credits)||+x.credits<=0||!Number.isFinite(+x.gradePoint)||+x.gradePoint<0||+x.gradePoint>10)throw Error("Invalid credits or grade point.");c+=+x.credits;s+=+x.credits*+x.gradePoint}return +(s/c).toFixed(2)};
+const calculateCGPA=a=>{if(!Array.isArray(a)||!a.length)throw Error("At least one semester is required.");return calculateSGPA(a.map(x=>({credits:x.credits,gradePoint:x.sgpa})))};
+module.exports={readDB,writeDB,validEmail,validPassword,validateMarks,canSubmit,calculatePercentage,calculateSGPA,calculateCGPA};

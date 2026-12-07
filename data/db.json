@@ -1,0 +1,167 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Aarav Sharma",
+      "email": "student@lms.demo",
+      "password": "Student@123",
+      "role": "student",
+      "department": "CSE",
+      "year": "3rd Year"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Meera Rao",
+      "email": "faculty@lms.demo",
+      "password": "Faculty@123",
+      "role": "faculty",
+      "department": "CSE"
+    },
+    {
+      "id": 3,
+      "name": "Admin User",
+      "email": "admin@lms.demo",
+      "password": "Admin@123",
+      "role": "admin",
+      "department": "Administration"
+    }
+  ],
+  "courses": [
+    {
+      "id": 101,
+      "code": "CS301",
+      "name": "Database Management Systems",
+      "facultyId": 2,
+      "credits": 4,
+      "description": "Relational databases, SQL and database design"
+    },
+    {
+      "id": 102,
+      "code": "CS302",
+      "name": "Software Engineering",
+      "facultyId": 2,
+      "credits": 3,
+      "description": "Software process models, requirements and testing"
+    },
+    {
+      "id": 103,
+      "code": "CS303",
+      "name": "Operating Systems",
+      "facultyId": 2,
+      "credits": 4,
+      "description": "Processes, memory and file systems"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "courseId": 101,
+      "date": "2026-12-01",
+      "status": "Enrolled"
+    }
+  ],
+  "materials": [
+    {
+      "id": 1,
+      "courseId": 101,
+      "title": "DBMS Unit 1 Notes",
+      "type": "PDF",
+      "url": "https://example.com/dbms-notes",
+      "uploadedBy": 2,
+      "date": "2026-12-01"
+    }
+  ],
+  "assignments": [
+    {
+      "id": 1,
+      "courseId": 101,
+      "title": "ER Diagram Exercise",
+      "description": "Design an ER diagram for a library system.",
+      "dueAt": "2027-01-15T23:59",
+      "maxMarks": 20,
+      "createdBy": 2
+    }
+  ],
+  "submissions": [],
+  "exams": [
+    {
+      "id": 1,
+      "courseId": 102,
+      "title": "Software Engineering Quiz",
+      "startsAt": "2027-01-20T10:00",
+      "endsAt": "2027-01-20T11:00",
+      "maxMarks": 10,
+      "questions": [
+        {
+          "question": "Which model delivers software in increments?",
+          "options": [
+            "Waterfall",
+            "Incremental",
+            "Big Bang"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "examAttempts": [],
+  "attendance": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "courseId": 101,
+      "date": "2026-12-05",
+      "status": "Present"
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "courseId": 101,
+      "assessment": "Internal Assessment",
+      "marks": 18,
+      "maxMarks": 20,
+      "grade": "A",
+      "gradePoint": 9
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "message": "Welcome to the LMS portal.",
+      "date": "2026-12-07",
+      "read": false
+    }
+  ],
+  "notices": [
+    {
+      "id": 1,
+      "title": "Winter Semester Registration",
+      "body": "Check your course registration before the deadline.",
+      "date": "2026-12-07",
+      "createdBy": 3
+    }
+  ],
+  "calendar": [
+    {
+      "id": 1,
+      "title": "Semester registration deadline",
+      "date": "2027-01-05",
+      "type": "Academic"
+    }
+  ],
+  "projects": [],
+  "feedback": [],
+  "fees": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "total": 85000,
+      "paid": 50000,
+      "dueDate": "2027-01-10"
+    }
+  ]
+}
